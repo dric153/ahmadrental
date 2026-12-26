@@ -90,7 +90,7 @@ Estimated total: ${money(total)}`;
 
     const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
-    window.open(url, "_blank");
+    window.location.href = url;
 }
 
 const $=id=>document.getElementById(id);
@@ -111,13 +111,38 @@ card.querySelector(".details").append(btn);$("vehicles").append(card)
 }}
 for(const id of ["search","category","sort"])$(id).addEventListener("input",render);
 for(const v of fleet){const o=document.createElement("option");o.value=v.id;o.textContent=v.name;$("vehicle").append(o)}
-function days(){const a=Date.parse($("pickup").value),b=Date.parse($("dropoff").value);return Math.ceil((b-a)/86400000)}
-function estimate(){const d=days(),v=fleet.find(v=>v.id===$("vehicle").value);$("estimate").textContent=d>0?`Estimated total: ${money(d*v.price)} (${d} days)`:"Estimated total: —"}
+function days() {
+    const pickup = $("pickup").value;
+    const dropoff = $("dropoff").value;
+
+    if (!pickup || !dropoff) return 0;
+
+    const a = new Date(pickup);
+    const b = new Date(dropoff);
+
+    return Math.round((b - a) / 86400000);
+}
+
+function estimate() {
+    const d = days();
+
+    const v = fleet.find(
+        v => v.id === Number($("vehicle").value)
+    );
+
+    if (!v || d < 1) {
+        $("estimate").textContent =
+            "Perkiraan total: —";
+        return;
+    }
+
+    const total = d * v.price;
+
+    $("estimate").textContent =
+        `Perkiraan total: ${money(total)} (${d} hari)`;
+}
 $("pickup").onchange=()=>{$("dropoff").min=$("pickup").value;estimate()};
 $("dropoff").onchange=estimate;$("vehicle").onchange=estimate;
-function load(){try{return JSON.parse(localStorage.getItem("gorideBookings")||"[]")}catch{return []}}
-function showBookings(){const list=load();$("bookings").replaceChildren();if(!list.length){$("bookings").textContent="No saved requests yet.";return}
-list.forEach(b=>{const row=document.createElement("p");row.textContent=`${b.vehicle} • ${b.pickup} to ${b.dropoff} • ${money(b.total)}`;$("bookings").append(row)})}
 $("bookingForm").onsubmit = e => {
     e.preventDefault();
 
@@ -140,7 +165,8 @@ $("bookingForm").onsubmit = e => {
         days() * v.price
     );
 };
-render();showBookings();
+render();
+estimate();
 </script>
 </body>
 </html>
