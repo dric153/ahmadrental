@@ -77,7 +77,7 @@ const fleet=[
 {id:5,name:"Honda Scoopy",type:"motorcycle",price:90000,seats:2},
 {id:6,name:"Yamaha NMAX",type:"motorcycle",price:150000,seats:2}
 ];
-const whatsappNumber = "6211715259";
+const whatsappNumber = "62811715259";
 function sendToWhatsApp(vehicle, name, phone, pickup, dropoff, total) {
     const message = `Halo, saya ingin rental kendaraan.
 
@@ -146,15 +146,19 @@ $("dropoff").onchange=estimate;$("vehicle").onchange=estimate;
 $("bookingForm").onsubmit = e => {
     e.preventDefault();
 
-    if ($("pickup").value < dateValue() || days() < 1) {
+    const d = days();
+
+    if (!$("pickup").value || !$("dropoff").value || d < 1) {
         $("message").textContent =
-            "Please select valid rental dates.";
+            "Mohon pilih tanggal rental yang valid.";
         return;
     }
 
     const v = fleet.find(
-        v => v.id === $("vehicle").value
+        v => v.id === Number($("vehicle").value)
     );
+
+    if (!v) return;
 
     sendToWhatsApp(
         v.name,
@@ -162,7 +166,7 @@ $("bookingForm").onsubmit = e => {
         $("phone").value,
         $("pickup").value,
         $("dropoff").value,
-        days() * v.price
+        d * v.price
     );
 };
 render();
