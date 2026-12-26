@@ -81,12 +81,12 @@ const whatsappNumber = "62811715259";
 function sendToWhatsApp(vehicle, name, phone, pickup, dropoff, total) {
     const message = `Halo, saya ingin rental kendaraan.
 
-Vehicle: ${vehicle}
-Name: ${name}
-Phone: ${phone}
-Pickup date: ${pickup}
-Return date: ${dropoff}
-Estimated total: ${money(total)}`;
+Kendaraan: ${vehicle}
+Nama: ${name}
+Nomor: ${phone}
+Pickup: ${pickup}
+Return: ${dropoff}
+Perkiraan total: ${money(total)}`;
 
     const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
