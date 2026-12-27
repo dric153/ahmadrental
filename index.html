@@ -26,12 +26,12 @@ button:hover,.primary:hover{background:#05684b}section{margin:48px 0}h2{margin-b
 label{display:grid;gap:6px;font-weight:600}footer{text-align:center;padding:24px;color:var(--muted)}
 @media(max-width:550px){nav div{gap:12px;font-size:13px}.hero{padding:30px 22px}.filters input{width:100%;flex:auto}.vehicle-image{width:100%}}
 .hero {
-    /* display: flex;
+    display: flex;
     align-items: center;
-    justify-content: space-between; */
+    justify-content: space-between;
     overflow: hidden;
     padding: 40px 40px 0;
-    min-height: 400px;
+    max-height: 400px;
 }
 
 .hero-content {
@@ -40,15 +40,14 @@ label{display:grid;gap:6px;font-weight:600}footer{text-align:center;padding:24px
 }
 
 .hero-image {
-    width: 40%;
-    min-width: 40%;
+    width: 20%;
     max-height: 420px;
     height: 100%;
     object-fit: contain;
     object-position: bottom;
     align-self: flex-end;
 }
-/* @media (max-width: 768px) {
+@media (max-width: 480px) {
     .hero {
         flex-direction: column;
         text-align: center;
@@ -58,7 +57,7 @@ label{display:grid;gap:6px;font-weight:600}footer{text-align:center;padding:24px
         width: 70%;
         align-self: center;
     }
-} */
+}
 </style></head>
 <body>
 <header><nav><a class="logo" href="#">Ahmad Rental</a><div><a href="#fleet">Kendaraan</a><a href="#booking">Booking</a></div></nav></header>
@@ -67,10 +66,9 @@ label{display:grid;gap:6px;font-weight:600}footer{text-align:center;padding:24px
     <div class="hero-content">
         <h1>Perjalanan Anda, lebih mudah.</h1>
     </div>
-<div style="width: 100%; display: flex; justify-content: center;">
     <img src="a guy.png"
          alt="Ahmad Rental"
-         class="hero-image"></div>
+         class="hero-image">
 </section>
 <section id="fleet"><h2>Pilihan kendaraan</h2><p class="muted">Pilih kendaraan untuk melihat paket harga.</p>
 <div class="filters"><input id="search" placeholder="Cari kendaraan" aria-label="Cari kendaraan"><select id="category" aria-label="Kategori"><option value="all">Semua kendaraan</option><option value="car">Mobil</option><option value="motorcycle">Motor</option></select><select id="sort" aria-label="Urutkan harga"><option value="default">Urutan asli</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option></select></div><div id="vehicles" class="vehicles"></div></section>
