@@ -25,12 +25,55 @@ button:hover,.primary:hover{background:#05684b}section{margin:48px 0}h2{margin-b
 }
 label{display:grid;gap:6px;font-weight:600}footer{text-align:center;padding:24px;color:var(--muted)}
 @media(max-width:550px){nav div{gap:12px;font-size:13px}.hero{padding:30px 22px}.filters input{width:100%;flex:auto}.vehicle-image{width:100%}}
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    padding: 40px 40px 0;
+    min-height: 400px;
+}
 
+.hero-content {
+    flex: 1;
+    padding-bottom: 40px;
+}
+
+.hero-image {
+    width: 40%;
+    min-width: 40%;
+    max-height: 420px;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom;
+    align-self: flex-end;
+}
+/* @media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-image {
+        width: 70%;
+        align-self: center;
+    }
+} */
 </style></head>
 <body>
 <header><nav><a class="logo" href="#">Ahmad Rental</a><div><a href="#fleet">Kendaraan</a><a href="#booking">Booking</a></div></nav></header>
 <main>
-<div class="hero"><small>RENTAL MOBIL & MOTOR</small><h1>Perjalanan Anda, lebih mudah.</h1><p>Pilih kendaraan dan durasi rental yang sesuai kebutuhan. Hubungi kami untuk konfirmasi ketersediaan.</p><a class="primary" href="#fleet" style="display:inline-block;margin-top:14px">Lihat kendaraan</a></div>
+<section class="hero">
+    <div class="hero-content">
+        <h1>Perjalanan Anda, lebih mudah.</h1>
+        <p>Sewa mobil dan motor dengan mudah.</p>
+        <a href="#booking">Pesan Sekarang</a>
+    </div>
+
+    <img src="a guy.png"
+         alt="Ahmad Rental"
+         class="hero-image">
+</section>
 <section id="fleet"><h2>Pilihan kendaraan</h2><p class="muted">Pilih kendaraan untuk melihat paket harga.</p>
 <div class="filters"><input id="search" placeholder="Cari kendaraan" aria-label="Cari kendaraan"><select id="category" aria-label="Kategori"><option value="all">Semua kendaraan</option><option value="car">Mobil</option><option value="motorcycle">Motor</option></select><select id="sort" aria-label="Urutkan harga"><option value="default">Urutan asli</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option></select></div><div id="vehicles" class="vehicles"></div></section>
 <section id="booking" class="booking"><h2>Booking kendaraan</h2><p class="muted">Isi detail berikut. Permintaan booking dikirim melalui WhatsApp untuk dikonfirmasi.</p>
