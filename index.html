@@ -26,9 +26,9 @@ button:hover,.primary:hover{background:#05684b}section{margin:48px 0}h2{margin-b
 label{display:grid;gap:6px;font-weight:600}footer{text-align:center;padding:24px;color:var(--muted)}
 @media(max-width:550px){nav div{gap:12px;font-size:13px}.hero{padding:30px 22px}.filters input{width:100%;flex:auto}.vehicle-image{width:100%}}
 .hero {
-    display: flex;
+    /* display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: space-between; */
     overflow: hidden;
     padding: 40px 40px 0;
     min-height: 400px;
@@ -36,7 +36,7 @@ label{display:grid;gap:6px;font-weight:600}footer{text-align:center;padding:24px
 
 .hero-content {
     flex: 1;
-    padding-bottom: 40px;
+    /* padding-bottom: 40px; */
 }
 
 .hero-image {
@@ -66,13 +66,11 @@ label{display:grid;gap:6px;font-weight:600}footer{text-align:center;padding:24px
 <section class="hero">
     <div class="hero-content">
         <h1>Perjalanan Anda, lebih mudah.</h1>
-        <p>Sewa mobil dan motor dengan mudah.</p>
-        <a href="#booking">Pesan Sekarang</a>
     </div>
-
+<div style="width: 100%; display: flex; justify-content: center;">
     <img src="a guy.png"
          alt="Ahmad Rental"
-         class="hero-image">
+         class="hero-image"></div>
 </section>
 <section id="fleet"><h2>Pilihan kendaraan</h2><p class="muted">Pilih kendaraan untuk melihat paket harga.</p>
 <div class="filters"><input id="search" placeholder="Cari kendaraan" aria-label="Cari kendaraan"><select id="category" aria-label="Kategori"><option value="all">Semua kendaraan</option><option value="car">Mobil</option><option value="motorcycle">Motor</option></select><select id="sort" aria-label="Urutkan harga"><option value="default">Urutan asli</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option></select></div><div id="vehicles" class="vehicles"></div></section>
